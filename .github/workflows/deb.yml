@@ -57,7 +57,7 @@ jobs:
     runs-on: ubuntu-24.04-arm
     strategy:
       matrix:
-        os: [ubuntu2510, ubuntu2604]
+        os: [ubuntu2604]
 
     steps:
     - uses: actions/checkout@v7
@@ -425,10 +425,8 @@ jobs:
     runs-on: ubuntu-24.04-arm
     strategy:
       matrix:
-        os: [ubuntu2510, ubuntu2604]
+        os: [ubuntu2604]
         include:
-          - os: ubuntu2510
-            codename: questing
           - os: ubuntu2604
             codename: resolute
 
@@ -514,7 +512,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        os: [debian12, debian13, ubuntu2204, ubuntu2404, ubuntu2510, ubuntu2604]
+        os: [debian12, debian13, ubuntu2204, ubuntu2404, ubuntu2604]
         include:
           - os: debian12
             codename: bookworm
@@ -524,8 +522,6 @@ jobs:
             codename: jammy
           - os: ubuntu2404
             codename: noble
-          - os: ubuntu2510
-            codename: questing
           - os: ubuntu2604
             codename: resolute
 
