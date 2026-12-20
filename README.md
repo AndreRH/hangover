@@ -19,7 +19,7 @@ As soon as the application does a Windows/Wine system call, say NtUserCreateWind
 
 In short, we break out of emulation at the win32 syscall or wine unix call level for performance reasons, which is enabled by the WoW64 support in Wine.
 
-For 64-Bit we're using the ARM64EC ABI combined with an emulator (FEX).
+For 64-Bit we're using the ARM64EC ABI combined with an emulator.
 
 ### Benchmarks
 For Benchmarks see [here](benchmarks/readme.md). They show that the Hangover approach works as expected, as only emulating the application instead of a complete Wine installation has benefits. It's especially visible with box64cpu vs. Wine running under Box64.
@@ -64,17 +64,28 @@ You can add the following environment variables:
 
 * HODLL64 to select the 64-bit emulator dll:
     * libarm64ecfex.dll for x86_64 emulation (FEX)
+    * box64ec.dll for x86_64 emulation (Box64)
     * xtajit64.dll (Wine stub dll)
 * HODLL to select the 32-bit emulator dll:
     * wow64cpu.dll for "native" i386 mode on x86_64
     * libwow64fex.dll for i386 emulation (FEX)
     * wowbox64.dll for i386 emulation (Box64)
 
-#### FEX
-libarm64ecfex.dll currently is the default for x86_64 emulation, so it's simply:
+#### Box64
+wowbox64.dll and box64ec.dll are currently the default for i386 and x86_64 emulation, so it's simply:
 
 ```bash
+$ wine your_x86_application.exe
 $ wine your_x86_64_application.exe
+```
+
+If you have issues with the default, please try one of the other emulators below.
+
+#### FEX
+libarm64ecfex.dll is not the default for x86_64 emulation, so you need:
+
+```bash
+$ HODLL64=libarm64ecfex.dll wine your_x86_64_application.exe
 ```
 
 libwow64fex.dll is not the default for i386 emulation, so you need:
@@ -82,15 +93,6 @@ libwow64fex.dll is not the default for i386 emulation, so you need:
 ```bash
 $ HODLL=libwow64fex.dll wine your_x86_application.exe
 ```
-
-#### Box64
-wowbox64.dll currently is the default for i386 emulation, so it's simply:
-
-```bash
-$ wine your_x86_application.exe
-```
-
-If you have issues with the default, please try one of the other emulators below.
 
 #### Enabling Wayland
 Wayland isn't used by default or automatically, but if you want to use it instead of X11 do:
