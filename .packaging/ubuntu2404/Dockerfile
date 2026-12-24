@@ -65,3 +65,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libwayland-dev:arm64
 
 RUN cd /opt; wget https://github.com/mstorsjo/llvm-mingw/releases/download/$LLVMMINGW_DATE/$LLVMMINGW_NAME.tar.xz; tar -xJf $LLVMMINGW_NAME.tar.xz; rm *.tar.xz
+
+COPY ./.packaging/ubuntu2204/ntsync.h /usr/include/linux/
+COPY ./.packaging/ubuntu2204/ntsync.h /usr/aarch64-linux-gnu/include/linux/

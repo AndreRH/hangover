@@ -98,9 +98,9 @@ jobs:
         fetch-tags: true
         fetch-depth: 32
 
-    - name: get submodule
+    - name: get shallow submodule
       run: |
-        git submodule update --init --recursive -- fex
+        git submodule update --init --recursive --depth 1024 -- fex
 
     - name: Cache docker image
       id: cache-foundation
@@ -116,9 +116,6 @@ jobs:
 
     - name: get version
       run: git describe --tags | sed "s/hangover-/HOVERSION=/" >> "$GITHUB_ENV"; git describe --tags | sed "s/hangover-/HOVERSION=/"
-
-    - name: get shallow submodule
-      run: git submodule update --init --recursive --depth 1 fex
 
     - name: Setup packaging
       run: |
@@ -162,9 +159,9 @@ jobs:
         fetch-tags: true
         fetch-depth: 32
 
-    - name: get submodule
+    - name: get shallow submodule
       run: |
-        git submodule update --init --recursive -- fex
+        git submodule update --init --recursive --depth 1024 -- fex
 
     - name: Cache docker image
       id: cache-foundation
@@ -180,9 +177,6 @@ jobs:
 
     - name: get version
       run: git describe --tags | sed "s/hangover-/HOVERSION=/" >> "$GITHUB_ENV"; git describe --tags | sed "s/hangover-/HOVERSION=/"
-
-    - name: get shallow submodule
-      run: git submodule update --init --recursive --depth 1 fex
 
     - name: Setup packaging
       run: |
@@ -244,9 +238,6 @@ jobs:
     - name: get version
       run: git describe --tags | sed "s/hangover-/HOVERSION=/" >> "$GITHUB_ENV"; git describe --tags | sed "s/hangover-/HOVERSION=/"
 
-    - name: get shallow submodule
-      run: git submodule update --init --recursive --depth 1 box64
-
     - name: Setup packaging
       run: |
         rm -rf box64/debian
@@ -306,9 +297,6 @@ jobs:
 
     - name: get version
       run: git describe --tags | sed "s/hangover-/HOVERSION=/" >> "$GITHUB_ENV"; git describe --tags | sed "s/hangover-/HOVERSION=/"
-
-    - name: get shallow submodule
-      run: git submodule update --init --recursive --depth 1 box64
 
     - name: Setup packaging
       run: |
@@ -413,9 +401,9 @@ jobs:
         fetch-tags: true
         fetch-depth: 32
 
-    - name: get submodule
+    - name: get shallow submodule
       run: |
-        git submodule update --init --recursive -- wine
+        git submodule update --init --recursive --depth 1024 -- wine
 
     - name: Cache docker image
       id: cache-foundation
@@ -431,9 +419,6 @@ jobs:
 
     - name: get version
       run: git describe --tags | sed "s/hangover-/HOVERSION=/" >> "$GITHUB_ENV"; git describe --tags | sed "s/hangover-/HOVERSION=/"
-
-    - name: get shallow submodule
-      run: git submodule update --init --recursive --depth 1 wine
 
     - name: Setup packaging
       run: |
@@ -499,9 +484,9 @@ jobs:
         fetch-tags: true
         fetch-depth: 32
 
-    - name: get submodule
+    - name: get shallow submodule
       run: |
-        git submodule update --init --recursive -- wine
+        git submodule update --init --recursive --depth 1024 -- wine
 
     - name: Cache docker image
       id: cache-foundation
@@ -517,9 +502,6 @@ jobs:
 
     - name: get version
       run: git describe --tags | sed "s/hangover-/HOVERSION=/" >> "$GITHUB_ENV"; git describe --tags | sed "s/hangover-/HOVERSION=/"
-
-    - name: get shallow submodule
-      run: git submodule update --init --recursive --depth 1 wine
 
     - name: Setup packaging
       run: |
